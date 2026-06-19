@@ -1,0 +1,1240 @@
+{
+	"info": {
+		"_postman_id": "84a7e937-c7ba-4b77-9dfb-cb70f074a3f1",
+		"name": "Finance Tracker API Collection",
+		"description": "Collection to test and run Finance Tracker Django REST Framework Backend APIs.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var responseData = pm.response.json();",
+									"if (responseData && responseData.data && responseData.data.tokens) {",
+									"    pm.collectionVariables.set(\"authToken\", responseData.data.tokens.access);",
+									"    pm.collectionVariables.set(\"refreshToken\", responseData.data.tokens.refresh);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Ali Raza\",\n    \"email\": \"aliraza@example.com\",\n    \"password\": \"Password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/register/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"register",
+								""
+							]
+						},
+						"description": "Register a new user and automatically save the access token and refresh token into collection variables."
+					},
+					"response": []
+				},
+				{
+					"name": "Login User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var responseData = pm.response.json();",
+									"if (responseData && responseData.data && responseData.data.tokens) {",
+									"    pm.collectionVariables.set(\"authToken\", responseData.data.tokens.access);",
+									"    pm.collectionVariables.set(\"refreshToken\", responseData.data.tokens.refresh);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"aliraza@example.com\",\n    \"password\": \"Password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/login/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login",
+								""
+							]
+						},
+						"description": "Login with email/password and automatically update collection variables with the fresh JWT tokens."
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var responseData = pm.response.json();",
+									"if (responseData && responseData.access) {",
+									"    pm.collectionVariables.set(\"authToken\", responseData.access);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"refresh\": \"{{refreshToken}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/token/refresh/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"token",
+								"refresh",
+								""
+							]
+						},
+						"description": "Refresh the JWT access token using the saved refresh token."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Profile",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/profile/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"profile",
+								""
+							]
+						},
+						"description": "Get current user profile data (requires authorization)."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Ali Raza Updated\",\n    \"avatar\": \"https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/profile/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"profile",
+								""
+							]
+						},
+						"description": "Update profile name or avatar URL."
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"old_password\": \"Password123\",\n    \"new_password\": \"NewPassword123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/change-password/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"change-password/",
+								""
+							]
+						},
+						"description": "Change user password."
+					},
+					"response": []
+				},
+				{
+					"name": "Forgot Password",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"aliraza@example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/forgot-password/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"forgot-password/",
+								""
+							]
+						},
+						"description": "Mock endpoint to request password reset email link."
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"refresh\": \"{{refreshToken}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/logout/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"logout/",
+								""
+							]
+						},
+						"description": "Blacklist the refresh token and sign out."
+					},
+					"response": []
+				}
+			],
+			"description": "User authentication endpoints including JWT token flow."
+		},
+		{
+			"name": "Transactions",
+			"item": [
+				{
+					"name": "List Transactions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/transactions/?ordering=-date",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"transactions",
+								""
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "expense",
+									"disabled": true
+								},
+								{
+									"key": "category",
+									"value": "Food & Dining",
+									"disabled": true
+								},
+								{
+									"key": "ordering",
+									"value": "-date"
+								}
+							]
+						},
+						"description": "List all transactions with optional ordering, filters by category/type."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Expense Transaction",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var responseData = pm.response.json();",
+									"if (responseData && responseData.data && responseData.data.id) {",
+									"    pm.collectionVariables.set(\"transactionId\", responseData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"expense\",\n    \"amount\": \"1250.00\",\n    \"category\": \"Food & Dining\",\n    \"description\": \"Lunch with friends at restaurant\",\n    \"date\": \"2026-06-18\",\n    \"note\": \"Split the bill with Ahmad\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/transactions/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"transactions",
+								""
+							]
+						},
+						"description": "Create an expense transaction and save the ID into collection variable."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Income Transaction",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"income\",\n    \"amount\": \"85000.00\",\n    \"category\": \"Salary\",\n    \"description\": \"Monthly Software Engineer Salary\",\n    \"date\": \"2026-06-01\",\n    \"note\": \"Direct deposit into bank\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/transactions/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"transactions",
+								""
+							]
+						},
+						"description": "Create an income transaction."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Transaction Detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/transactions/{{transactionId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"transactions",
+								"{{transactionId}}",
+								""
+							]
+						},
+						"description": "Get detail of a specific transaction using its ID."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Transaction",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"expense\",\n    \"amount\": \"1500.00\",\n    \"category\": \"Food & Dining\",\n    \"description\": \"Dinner with family at buffet\",\n    \"date\": \"2026-06-18\",\n    \"note\": \"Cash payment\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/transactions/{{transactionId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"transactions",
+								"{{transactionId}}",
+								""
+							]
+						},
+						"description": "Full update of a transaction."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Transaction",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/transactions/{{transactionId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"transactions",
+								"{{transactionId}}",
+								""
+							]
+						},
+						"description": "Delete a transaction."
+					},
+					"response": []
+				}
+			],
+			"description": "Income/Expense transaction management."
+		},
+		{
+			"name": "Budgets",
+			"item": [
+				{
+					"name": "List Budgets",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/budgets/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"budgets",
+								""
+							]
+						},
+						"description": "List all budgets and their current spent amounts."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Budget",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var responseData = pm.response.json();",
+									"if (responseData && responseData.data && responseData.data.id) {",
+									"    pm.collectionVariables.set(\"budgetId\", responseData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"category\": \"Food & Dining\",\n    \"limit\": \"15000.00\",\n    \"month\": \"2026-06\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/budgets/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"budgets",
+								""
+							]
+						},
+						"description": "Create a monthly category budget and save the ID into collection variable."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Budget Detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/budgets/{{budgetId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"budgets",
+								"{{budgetId}}",
+								""
+							]
+						},
+						"description": "Retrieve budget details including spent amount."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Budget",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"category\": \"Food & Dining\",\n    \"limit\": \"20000.00\",\n    \"month\": \"2026-06\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/budgets/{{budgetId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"budgets",
+								"{{budgetId}}",
+								""
+							]
+						},
+						"description": "Full update of a budget."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Budget",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/budgets/{{budgetId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"budgets",
+								"{{budgetId}}",
+								""
+							]
+						},
+						"description": "Delete a budget."
+					},
+					"response": []
+				}
+			],
+			"description": "Category monthly budgets."
+		},
+		{
+			"name": "Savings & Goals",
+			"item": [
+				{
+					"name": "List Savings Goals",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/savings/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"savings",
+								""
+							]
+						},
+						"description": "List all savings goals."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Savings Goal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var responseData = pm.response.json();",
+									"if (responseData && responseData.data && responseData.data.id) {",
+									"    pm.collectionVariables.set(\"savingsGoalId\", responseData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Buy New Laptop\",\n    \"target_amount\": \"150000.00\",\n    \"deadline\": \"2026-12-31\",\n    \"icon\": \"laptop\",\n    \"color\": \"#3B82F6\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/savings/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"savings",
+								""
+							]
+						},
+						"description": "Create a savings goal."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Savings Goal Detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/savings/{{savingsGoalId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"savings",
+								"{{savingsGoalId}}",
+								""
+							]
+						},
+						"description": "Retrieve specific goal with list of contributions."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Savings Goal",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Buy High-End Gaming Laptop\",\n    \"target_amount\": \"180000.00\",\n    \"deadline\": \"2026-12-31\",\n    \"icon\": \"laptop-mac\",\n    \"color\": \"#10B981\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/savings/{{savingsGoalId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"savings",
+								"{{savingsGoalId}}",
+								""
+							]
+						},
+						"description": "Update specific goal details."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Savings Goal",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/savings/{{savingsGoalId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"savings",
+								"{{savingsGoalId}}",
+								""
+							]
+						},
+						"description": "Delete a savings goal."
+					},
+					"response": []
+				},
+				{
+					"name": "List Contributions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/savings/{{savingsGoalId}}/contributions/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"savings",
+								"{{savingsGoalId}}",
+								"contributions",
+								""
+							]
+						},
+						"description": "List all contributions added to this specific goal."
+					},
+					"response": []
+				},
+				{
+					"name": "Add Contribution",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"amount\": \"25000.00\",\n    \"note\": \"Initial savings contribution\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/savings/{{savingsGoalId}}/contributions/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"savings",
+								"{{savingsGoalId}}",
+								"contributions",
+								""
+							]
+						},
+						"description": "Add a contribution to a savings goal (automatically increments current_amount)."
+					},
+					"response": []
+				}
+			],
+			"description": "Savings Goals and nested Contributions."
+		},
+		{
+			"name": "Payments",
+			"item": [
+				{
+					"name": "List Payments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/payments/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"payments",
+								""
+							]
+						},
+						"description": "List payment records with filters."
+					},
+					"response": []
+				},
+				{
+					"name": "Process Mock Payment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var responseData = pm.response.json();",
+									"if (responseData && responseData.data && responseData.data.id) {",
+									"    pm.collectionVariables.set(\"paymentId\", responseData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"method\": \"easypaisa\",\n    \"amount\": \"500.00\",\n    \"status\": \"success\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/payments/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"payments",
+								""
+							]
+						},
+						"description": "Process a mock payment (Easypaisa/Jazzcash/Stripe) and return a transaction reference."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Payment Detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/payments/{{paymentId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"payments",
+								"{{paymentId}}",
+								""
+							]
+						},
+						"description": "Get detailed data of a single payment record."
+					},
+					"response": []
+				}
+			],
+			"description": "Mock payment processing history."
+		},
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "List Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/categories/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"categories",
+								""
+							]
+						},
+						"description": "List all categories (Salary, Food & Dining, etc.). Filter by query param ?type=income|expense."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Category Detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/categories/{{categoryId}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"categories",
+								"{{categoryId}}",
+								""
+							]
+						},
+						"description": "Retrieve detail of a category."
+					},
+					"response": []
+				}
+			],
+			"description": "Predefined financial categories (read-only)."
+		},
+		{
+			"name": "Analytics",
+			"item": [
+				{
+					"name": "Get AI Insights",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/analytics/insights/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"analytics",
+								"insights",
+								""
+							]
+						},
+						"description": "Generate AI-like rule-based financial insights and recommendations based on current user transactions."
+					},
+					"response": []
+				},
+				{
+					"name": "Monthly Income vs Expense",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/analytics/monthly-summary/?months=6",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"analytics",
+								"monthly-summary",
+								""
+							],
+							"query": [
+								{
+									"key": "months",
+									"value": "6"
+								}
+							]
+						},
+						"description": "Gets last 6 months summary breakdown of income vs expenses."
+					},
+					"response": []
+				},
+				{
+					"name": "Category Breakdown",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/analytics/category-breakdown/?type=expense&month=2026-06",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"analytics",
+								"category-breakdown",
+								""
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "expense"
+								},
+								{
+									"key": "month",
+									"value": "2026-06"
+								}
+							]
+						},
+						"description": "Get spent amount by category with associated colors for frontend chart representation."
+					},
+					"response": []
+				}
+			],
+			"description": "AI financial insights, summaries and charts endpoints."
+		},
+		{
+			"name": "Settings",
+			"item": [
+				{
+					"name": "Get User Settings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/settings/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"settings",
+								""
+							]
+						},
+						"description": "Retrieve current user's preferences settings (auto-creates default setting model if not exists)."
+					},
+					"response": []
+				},
+				{
+					"name": "Save User Settings",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"darkMode\": true,\n    \"notifications\": true,\n    \"language\": \"en\",\n    \"currency\": \"PKR\",\n    \"privacyMode\": false,\n    \"biometricLock\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/settings/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"settings",
+								""
+							]
+						},
+						"description": "Full settings update."
+					},
+					"response": []
+				},
+				{
+					"name": "Partial Save User Settings",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"darkMode\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/settings/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"settings",
+								""
+							]
+						},
+						"description": "Partial settings update (e.g. toggle dark mode)."
+					},
+					"response": []
+				}
+			],
+			"description": "Preferences settings matching frontend conventions."
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{authToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "authToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "refreshToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "transactionId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "budgetId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "savingsGoalId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "paymentId",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "categoryId",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}
